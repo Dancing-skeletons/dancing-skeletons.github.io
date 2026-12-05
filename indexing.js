@@ -144,15 +144,22 @@ ${md.render(mdLines.join("\n"))}
   const htmlPath = path.join(ROOT_FOLDER, "index.html");
   fs.writeFileSync(htmlPath, htmlContent, "utf8");
 
-  // Inject the current styles.css into the editor page so its live preview
-  // is styled exactly like a generated song page (works offline on file://)
-  const editorPath = path.join(ROOT_FOLDER, "tools", "editor.html");
-  if (fs.existsSync(editorPath)) {
-    const editor = fs.readFileSync(editorPath, "utf8").replace(
-      /^window\.siteCSS = .*$/m,
-      () => "window.siteCSS = " + JSON.stringify(siteCSS) + ";"
-    );
-    fs.writeFileSync(editorPath, editor, "utf8");
+  // Inject the current styles.css into every tool page that has a siteCSS
+  // line, so live previews are styled exactly like generated song pages
+  // (works offline on file://)
+  const toolsDir = path.join(ROOT_FOLDER, "tools");
+  if (fs.existsSync(toolsDir)) {
+    for (const f of fs.readdirSync(toolsDir)) {
+      if (!f.endsWith(".html")) continue;
+      const p = path.join(toolsDir, f);
+      const src = fs.readFileSync(p, "utf8");
+      if (!/^window\.siteCSS = /m.test(src)) continue;
+      fs.writeFileSync(
+        p,
+        src.replace(/^window\.siteCSS = .*$/m, () => "window.siteCSS = " + JSON.stringify(siteCSS) + ";"),
+        "utf8"
+      );
+    }
   }
 
   // Inject build version + precache list into sw.js (idempotent regexes)

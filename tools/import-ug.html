@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Import Ultimate Guitar</title>
+<style>
+  :root { font-family: system-ui, -apple-system, sans-serif; background:#f4f6fa; color:#22314a; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:1rem; }
+  .wrap { width: 100%; }
+  h1 { font-size: 1.3rem; margin: 0 0 0.2rem; }
+  .sub { font-size: .85rem; color:#6b7a93; margin:0 0 1rem; }
+
+  .topbar {
+    display:flex; flex-wrap:wrap; gap:.6rem; align-items:end;
+    background:#fff; border:1px solid #e2e8f2; border-radius:10px; padding:.8rem;
+    margin-bottom:1rem;
+  }
+  .field { display:flex; flex-direction:column; gap:.25rem; flex:1; min-width:260px; }
+  .field label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#6b7a93; }
+  .field input[type=text] { font-size:.95rem; padding:.35rem; border:1px solid #cdd7e5; border-radius:6px; background:#fff; width:100%; }
+  button { font-size:.95rem; font-weight:700; border:none; border-radius:7px; padding:.5rem 1rem; cursor:pointer; }
+  #import-btn { background:#00558d; color:#fff; }
+  #dl-md { background:#0a7d33; color:#fff; }
+  .ghost { background:#eef2f7; color:#2c4a6e; border:1px solid #cdd7e5; }
+  #status { font-size:.8rem; color:#6b7a93; align-self:center; }
+  #status.err { color:#c0392b; font-weight:700; }
+
+  .panes { display:grid; grid-template-columns: minmax(420px, 1fr) 1.4fr; gap:1rem; align-items:start; }
+  .pane { background:#fff; border:1px solid #e2e8f2; border-radius:10px; padding:.8rem .9rem; }
+  .pane > h2 { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:#6b7a93; margin:0 0 .6rem; }
+  #md {
+    width:100%; min-height:65vh; resize:vertical;
+    font-family: ui-monospace, Menlo, monospace; font-size:.92rem; line-height:1.5;
+    border:1px solid #cdd7e5; border-radius:8px; padding:.6rem; background:#fbfcfe; color:#22314a;
+  }
+  #preview { width:100%; height:70vh; border:1px solid #cdd7e5; border-radius:8px; background:#fff; }
+  .hint { font-size:.75rem; color:#6b7a93; margin:.5rem 0 0; }
+
+  @media screen and (max-width: 900px) {
+    .panes { grid-template-columns: 1fr; }
+    #md { min-height: 40vh; }
+    #preview { height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Import Ultimate Guitar</h1>
+  <p class="sub">Collez un lien de page « chords » (ex. …/tab/radiohead/creep-chords-4169) — la page est convertie au format du site :
+  diagrammes <code>&lt;uke-chord&gt;</code>, rythmique, sections <code>### Couplet</code> / <code>:::highlight</code> refrain, accords en ligne <code>[C]</code>.</p>
+
+  <div class="topbar">
+    <div class="field">
+      <label for="ug-url">Lien Ultimate Guitar (page chords)</label>
+      <input type="text" id="ug-url" placeholder="https://tabs.ultimate-guitar.com/tab/radiohead/creep-chords-4169"/>
+    </div>
+    <button id="import-btn">Importer</button>
+    <button id="dl-md" disabled>Télécharger .md</button>
+    <button id="copy-btn" class="ghost" disabled>Copier le markdown</button>
+    <span id="status"></span>
+  </div>
+
+  <div class="panes">
+    <div class="pane">
+      <h2>Markdown généré (modifiable)</h2>
+      <textarea id="md" spellcheck="false"></textarea>
+      <p class="hint">Enregistrez le <code>.md</code> dans <code>ukulele/songs_md/</code> puis lancez <code>process_all.js</code> pour publier la page.</p>
+    </div>
+    <div class="pane">
+      <h2>Aperçu</h2>
+      <iframe id="preview" title="Aperçu"></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-container/dist/markdown-it-container.min.js"></script>
+<script>
+window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"Josefin Sans\", \"Ubuntu\", system-ui, Arial, sans-serif;\n  padding: 1rem;\n  line-height: 2.1;\n  letter-spacing: 0.1px;\n  font-size: calc(1em * var(--font-scale));\n}\n\n/* Code blocks */\ncode {\n  font-family: monospace;\n  white-space: pre;\n  font-size: 1.4em;\n  line-height: 1.4em;\n}\n\n/* Column layouts */\n#content.two-column {\n  column-count: 2;\n  column-gap: 2em;\n}\n\n#content.one-column {\n  column-count: 1;\n}\n\n#content.three-column {\n  column-count: 3;\n  column-gap: 2em;\n}\n\n/* Small screens (phones): force a single readable column */\n@media screen and (max-width: 700px) {\n  #content.two-column,\n  #content.three-column {\n    column-count: 1;\n  }\n  body {\n    padding: 0.5rem;\n  }\n}\n\n\n/* -------------------------------------------------\n   CHORDS\n   - .chord          : floating chord written inline in lyrics via [C]\n   - .chord-static    : chord badge written directly in the text via [[C]]\n   ------------------------------------------------- */\n\n/* Floating chord: zero-width box so it never pushes the lyric text that\n   follows it, painted above the line via a negative \"top\" offset. */\n.chord {\n  position: relative;\n  display: inline-block;\n  width: 0;              /* no horizontal footprint in the flow */\n  overflow: visible;       /* but the chord text still paints, outside the box */\n  top: -1.1em;\n  color: #4C6B8B;\n  font-weight: 600;\n  font-size: 0.85em;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  white-space: nowrap;\n  text-align: left;\n  line-height: 1;\n}\n\n/* Static chord badge (e.g. intro/instrumental lines, or instructions).\n   Sits in normal flow with real spacing, like a small pill. */\n.chord.chord-static {\n  position: relative;      /* needed for the \"top\" nudge below */\n  top: 0.12em;              /* small nudge to align chord text with lyric baseline\n                                (monospace vs. Josefin Sans have slightly different\n                                internal baselines) — tweak in ~0.02em steps if needed */\n  display: inline-block;\n  width: auto;\n  overflow: visible;\n  vertical-align: baseline;\n  margin-right: 0.0em;\n  padding: 1px 6px;\n  border-radius: 4px;\n  background: #eef2f7;\n  color: #2c4a6e;\n  font-size: 1em;\n  font-weight: 600;\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n\n/* Chord diagrams (uke-chord web components). Size is controlled live via\n   the \"size\" attribute (see the slider script in md_renderer.js) rather\n   than CSS, so this just adds a little breathing room. */\n.chord-diagram {\n  margin: 0.2em 0.4em 0.2em 0;\n  vertical-align: top;\n}\n\n\n/* Tableau */\n.tableau-group {\n  display: inline-block;\n  vertical-align: top;\n  max-width: 100%;\n  margin-right: 1em;\n}\n\npre.tableau {\n  font-family: monospace;\n  white-space: pre;\n  font-size: 1em;\n  line-height: 1em;\n  margin: 0;\n  overflow-x: auto;\n}\n\n/* Superscripts */\n.big-sup {\n  position: absolute;\n  transform: translateY(-1em);\n  font-size: 1.2em;\n  color: blue;\n}\n\n\n/* Highlight box */\n.highlight {\n  background-color: #d3d3d3;\n  border: 2px solid #d3d3d3;\n  border-radius: 5px;\n  margin: -5px;\n  -webkit-print-color-adjust: exact;\n  print-color-adjust: exact;\n  color-adjust: exact;\n}\n\n.highlight h3,\n.highlight p {\n  margin-top: 0;\n  margin-bottom: 0;\n  margin-left: 5px;\n  margin-right: 5px;\n}\n\n.highlight .big-sup {\n  color: #000080;\n}\n\n.highlight .chord-static {\n  background: #c9d3de;\n  color: #0b0b8b;\n}\n\n\n/* Staff */\n.staff {\n  display: grid;\n  grid-template-rows: repeat(4, 30px);\n  grid-auto-flow: column;\n  gap: 10px;\n}\n\n.staff div {\n  border-bottom: 2px solid black;\n  text-align: center;\n  line-height: 30px;\n  font-weight: bold;\n}\n\n/* OSMD */\n.osmd-block {\n  margin: 1.5em 0;\n  border: 1px solid #ddd;\n  padding: 0.5em;\n  border-radius: 8px;\n  background: #fafafa;\n}\n\n.verovio-block svg {\n  max-width: 100%;\n  height: auto;\n  margin: 1.5em 0;\n  border: 1px solid #ddd;\n  padding: 0.5em;\n  border-radius: 8px;\n  background: #fafafa;\n}\n\n\n/* -------------------------------------------------\n   CONTROLS PANEL\n   ------------------------------------------------- */\n\n#controls-handle {\n  position: fixed;\n  top: 10px;\n  right: 10px;\n  z-index: 10000;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  border: none;\n  background: #007acc;\n  color: #fff;\n  font-size: 1.3rem;\n  cursor: pointer;\n}\n\n#controls-container {\n  position: fixed;\n  top: 64px;\n  right: 10px;\n  z-index: 9999;\n  width: 180px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  transition: transform .2s ease, opacity .2s ease;\n}\n\n#controls-container.collapsed {\n  transform: translateX(140%);\n  opacity: 0;\n  pointer-events: none;\n}\n\n#controls-container {\n  font-size: 1.2rem;\n  text-align: center;\n  font-weight: bold;\n}\n\n#toggle-columns {\n  font-size: 1.2rem;\n  font-weight: bold;\n  padding: 8px 12px;\n  background: #007acc;\n  color: #fff;\n  border: none;\n  border-radius: 6px;\n  cursor: pointer;\n  width: 100%;\n  text-align: center;\n}\n\n.control-group {\n  background: #007acc;\n  color: #fff;\n  border-radius: 6px;\n  padding: 8px 10px;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.control-checkbox {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-weight: bold;\n  font-size: 1rem;\n  cursor: pointer;\n}\n\n.control-checkbox input[type=\"checkbox\"] {\n  width: 18px;\n  height: 18px;\n  cursor: pointer;\n}\n\n.control-group input[type=\"range\"] {\n  width: 100%;\n  cursor: pointer;\n}\n\n#transpose-controls {\n  display: flex;\n  width: 100%;\n}\n\n#transpose-controls button,\n#transpose-controls span {\n  font-size: 1.5rem;\n  font-weight: bold;\n  background: #007acc;\n  color: #fff;\n  border: none;\n  padding: 8px 0;\n  text-align: center;\n  height: 48px;\n}\n\n#transpose-controls button {\n  cursor: pointer;\n  margin: 0;\n}\n\n#transpose-down {\n  width: 60px;\n  border-radius: 6px 0 0 6px;\n}\n\n#transpose-level {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: #007acc;\n  color: white;\n  font-size: 1.2rem;\n  font-weight: bold;\n}\n\n#transpose-up {\n  width: 60px;\n  border-radius: 0 6px 6px 0;\n}\n\n\n/* Print rules */\n@media print {\n  h1 {\n    font-size: calc(1.5em * var(--font-scale));\n    text-decoration-line: underline;\n  }\n\n\n  #content.two-column {\n    column-count: 2;\n    column-gap: 2em;\n  }\n\n  #content.one-column {\n    column-count: 1 !important;\n  }\n\n  #content.three-column {\n    column-count: 3;\n    column-gap: 2em;\n  }\n\n  #controls-handle,\n  #controls-container {\n    display: none;\n  }\n\n  .verovio-block svg {\n    width: 100% !important;\n    height: auto !important;\n    max-width: 100% !important;\n    page-break-inside: avoid;\n    transform-origin: 0 0 !important;\n  }\n\n  .verovio-block {\n    width: 100%;\n    max-width: 100%;\n    margin: 0;\n    padding: 0;\n    break-inside: avoid;\n\n  }\n\n  .chord-static {\n    background: #eee !important;\n    color: #000 !important;\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n}\n\n/* Strudel */\n  #generator {\n    max-width: 500px;\n    margin: 0 auto 1.5rem;\n  }\n  #generator h1 {\n    font-size: 1.4rem;\n  }\n  .field {\n    margin-bottom: 1rem;\n  }\n  .field label {\n    display: block;\n    font-weight: bold;\n    margin-bottom: 0.3rem;\n  }\n  .field select,\n  .field input[type=\"range\"] {\n    width: 100%;\n    font-size: 1rem;\n    padding: 0.3rem;\n  }\n  .tempo-value {\n    font-weight: bold;\n  }\n  .transport {\n    display: flex;\n    gap: 0.6rem;\n  }\n  .transport button {\n    flex: 1;\n    font-size: 1.2rem;\n    font-weight: bold;\n    padding: 0.6rem 1.2rem;\n    border: none;\n    border-radius: 6px;\n    cursor: pointer;\n  }\n  #play-btn {\n    background: #007acc;\n    color: #fff;\n  }\n  #stop-btn {\n    background: #c0392b;\n    color: #fff;\n  }\n  #status {\n    max-width: 700px;\n    margin: 0.5rem auto 0;\n    font-size: 0.85rem;\n    color: #c0392b;\n    min-height: 1.2em;\n  }\n\n  /* Full chord grid, always visible, no scrolling needed */\n  #chord-grid {\n    max-width: 700px;\n    margin: 1.2rem auto 1.5rem;\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));\n    gap: 0.6rem;\n  }\n  .chord-chip {\n    padding: 0.6rem 0.4rem;\n    border-radius: 6px;\n    border: 3px solid transparent;\n    background: #eef2f7;\n    color: #2c4a6e;\n    font-weight: 600;\n    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    font-size: 1.1rem;\n    text-align: center;\n    transition: border-color 0.15s ease, background 0.15s ease;\n  }\n  .chord-chip.current {\n    border-color: #00558d;\n    background: #dbeaf7;\n  }\n  .chord-chip.next {\n    border-color: #b7d8f0;\n  }\n\n  strudel-editor {\n    display: none;\n    max-width: 200px;\n    margin: 0 auto;\n    min-height: 200px;\n  }";
+</script>
+<script src="../md_renderer.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Common ukulele chord shapes (gCEA), used when UG gives no uke frets ---------- */
+  var CHORD_FRETS = {
+    "C":"0003","C7":"0001","Cmaj7":"0002","Cm":"3003","C#m":"4222","C#":"4442",
+    "D":"2220","D7":"2223","Dm":"2210","Dmaj7":"2222","Dm7":"2213","D#m":"2423",
+    "E":"4447","E7":"1202","Em":"0432","Eb":"6444","Ebm":"6544","Emaj7":"4240",
+    "F":"2010","F7":"2310","Fm":"1310","Fmaj7":"2413","F#m":"2120",
+    "G":"0232","G7":"0212","Gm":"0231","Gmaj7":"0222","G#m":"4644",
+    "A":"2100","A7":"0100","Am":"2000","Amaj7":"0120","A#m":"2100",
+    "B":"4442","B7":"4320","Bm":"4222","Bb":"3211","Bb7":"3210","Bbm":"3111"
+  };
+
+  function ukeFretsFor(name) {
+    var base = name.split("/")[0].trim();
+    return CHORD_FRETS[base] || CHORD_FRETS[name] || null;
+  }
+
+  /* ---------- Wiki markup parser (UG "wiki_tab.content") ---------- */
+
+  function decodeEntities(s) {
+    return s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  }
+
+  function parseWiki(content) {
+    var blocks = [];
+    var chords = [];
+    var sawLyrics = false;
+
+    var lines = content.split("\n");
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+
+      if (/^\[tab\]/.test(line)) {
+        // collect the whole [tab]...[/tab] block
+        var inner = [];
+        var buf = line.replace(/^\[tab\]/, "");
+        if (buf.indexOf("[/tab]") >= 0) { inner.push(buf.slice(0, buf.indexOf("[/tab]"))); i++; }
+        else {
+          inner.push(buf); i++;
+          while (i < lines.length && lines[i].indexOf("[/tab]") < 0) { inner.push(lines[i]); i++; }
+          if (i < lines.length) { var last = lines[i]; inner.push(last.slice(0, last.indexOf("[/tab]"))); i++; }
+        }
+        var joined = inner.join("\n");
+
+        // top-of-page chord diagram block: lines like "G     3-5-5-4-3-3"
+        if (!sawLyrics && /\d-\d/.test(joined) && !/\[ch\]/.test(joined)) {
+          inner.forEach(function (l) {
+            var m = l.match(/^\s*([A-G][#b]?[A-Za-z0-9#b]*)\s+([\d\-xX]+)\s*$/);
+            if (m) chords.push({ name: m[1], frets: m[2] });
+          });
+          continue;
+        }
+
+        sawLyrics = true;
+        var chordLine = inner[0] || "";
+        var lyricLine = inner.slice(1).join(" ").trim();
+        var pairs = [];
+        var re = /\[ch\]([^\]]+)\[\/ch\]/g, m;
+        while ((m = re.exec(chordLine))) pairs.push({ pos: m.index, name: m[1] });
+
+        if (!lyricLine || /^\(.*\)$/.test(lyricLine)) {
+          if (pairs.length) blocks.push({ type: "chordsonly", list: pairs.map(function (p) { return p.name; }) });
+        } else if (pairs.length) {
+          blocks.push({ type: "line", chords: pairs, text: lyricLine });
+        } else {
+          blocks.push({ type: "line", chords: [], text: lyricLine });
+        }
+        continue;
+      }
+
+      // bare chord line outside [tab], e.g. "[ch]G[/ch] [ch]B[/ch]" under [Intro]
+      if (line.indexOf("[ch]") >= 0) {
+        var names = [], reC = /\[ch\]([^\]]+)\[\/ch\]/g, mc;
+        while ((mc = reC.exec(line))) names.push(mc[1]);
+        if (names.length) blocks.push({ type: "chordsonly", list: names });
+        i++;
+        continue;
+      }
+
+      // section marker, optional trailing note like "[Chorus] (play loud)"
+      var sec = line.match(/^\s*\[([^\]]+)\](\s*\([^)]*\))?\s*$/);
+      if (sec && !/^\s*\[tab\]/.test(line)) {
+        blocks.push({ type: "section", name: sec[1].trim() });
+      }
+      i++;
+    }
+    return { blocks: blocks, chords: chords };
+  }
+
+  /* ---------- HTML page parser ---------- */
+
+  function parseUgHtml(html) {
+    var title = "", artist = "";
+    var m = html.match(/&quot;song_name&quot;:&quot;([^&]*)&quot;/) || html.match(/"song_name":"([^"]+)"/);
+    if (m) title = decodeEntities(m[1]);
+    m = html.match(/&quot;artist_name&quot;:&quot;([^&]*)&quot;/) || html.match(/"artist_name":"([^"]+)"/);
+    if (m) artist = decodeEntities(m[1]);
+    if (!title) { m = html.match(/<title>([^<]+)<\/title>/); if (m) title = decodeEntities(m[1]).replace(/\s*\|.*$/, "").replace(/\s*(Chords|Tabs?)\s*$/i, "").trim(); }
+
+    // uke applicature: 4-digit chord ids, e.g. "G":[{..."id":"0232"...}]
+    var ukeIds = {};
+    var reId = /&quot;([A-G][#b]?[A-Za-z0-9#b]*)&quot;:\[\{[\s\S]{0,120}?&quot;id&quot;:&quot;(\d{4})&quot;/g;
+    while ((m = reId.exec(html))) ukeIds[m[1]] = m[2];
+
+    // strumming parts + bpm
+    var strumming = [];
+    var reStr = /&quot;part&quot;:&quot;([^&]*)&quot;[\s\S]{0,300}?&quot;bpm&quot;:(\d+)/g;
+    while ((m = reStr.exec(html))) strumming.push({ part: decodeEntities(m[1]), bpm: m[2] });
+
+    // wiki_tab content
+    var content = "";
+    m = html.match(/wiki_tab&quot;:\{&quot;content&quot;:&quot;([\s\S]*?)&quot;,&quot;/);
+    if (m) {
+      content = decodeEntities(m[1]).replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"');
+    } else {
+      m = html.match(/"content"\s*:\s*"(\[tab\][\s\S]*?)"\s*,\s*"type"/);
+      if (m) content = m[1].replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/&#39;/g, "'");
+    }
+
+    var parsed = parseWiki(content);
+    parsed.chords.forEach(function (c) { if (ukeIds[c.name]) c.ukeId = ukeIds[c.name]; });
+    return { title: title, artist: artist, chords: parsed.chords, strumming: strumming, blocks: parsed.blocks };
+  }
+
+  /* ---------- Reader-proxy (r.jina.ai) text parser ---------- */
+
+  var CHORD_TOKEN = /^[A-G][#b]?[a-zA-Z0-9#b]*(\/[A-G][#b]?)?$/;
+
+  function parseReaderText(text) {
+    var lines = text.split("\n");
+    var title = "", artist = "";
+    var chords = [], strumming = [], blocks = [];
+
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(/^#\s+(.+?)\s+Chords\s*$/);
+      if (m) { title = m[1].trim(); var a = lines[i + 1] && lines[i + 1].match(/^by\s+(.+)$/); if (a) artist = a[1].trim(); }
+    }
+
+    // chord diagrams section: "## Chords" then lines "G     3-5-5-4-3-3"
+    var inChords = false, inStrum = false, inCode = false, codeLines = [];
+    for (i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (/^##\s+Chords/i.test(l)) { inChords = true; inStrum = false; continue; }
+      if (/^##\s+Strumming/i.test(l)) { inChords = false; inStrum = true; continue; }
+      if (/^```/.test(l)) {
+        if (inCode) { inCode = false; if (codeLines.some(function (x) { return /\[(Intro|Verse|Chorus|Bridge|Outro)/i.test(x); })) break; codeLines = []; }
+        else { inCode = true; codeLines = []; }
+        continue;
+      }
+      if (inCode) { codeLines.push(l); continue; }
+      if (inChords) {
+        var cm = l.match(/^\s*([A-G][#b]?[A-Za-z0-9#b]*)\s+([\d\-xX]+)\s*$/);
+        if (cm) chords.push({ name: cm[1], frets: cm[2] });
+        continue;
+      }
+      if (inStrum) {
+        var sm = l.match(/^(.+?)\s+(\d+)\s*bpm\s*$/);
+        if (sm) { strumming.push({ part: sm[1].trim(), bpm: sm[2], count: "" }); var next = lines[i + 1] || ""; if (/^\s*1\s*&/.test(next)) { strumming[strumming.length - 1].count = next.trim(); i++; } }
+      }
+    }
+
+    // parse the code block lines: sections, chord-only lines, chord+lyric pairs
+    var prevChords = null;
+    for (i = 0; i < codeLines.length; i++) {
+      var cl = codeLines[i];
+      var sec = cl.match(/^\s*\[([^\]]+)\]\s*$/);
+      if (sec) { blocks.push({ type: "section", name: sec[1].trim() }); prevChords = null; continue; }
+      if (!cl.trim()) { prevChords = null; continue; }
+      var tokens = cl.trim().split(/\s+/);
+      var allChords = tokens.length > 0 && tokens.every(function (t) { return CHORD_TOKEN.test(t); });
+      if (allChords) {
+        // chord line: remember positions (aligned over the next lyric line)
+        var pairs = [];
+        var re = /([A-G][#b]?[A-Za-z0-9#b]*(?:\/[A-G][#b]?)?)/g, mm;
+        while ((mm = re.exec(cl))) pairs.push({ pos: mm.index, name: mm[1] });
+        var nextLine = codeLines[i + 1] || "";
+        var nextIsLyric = nextLine.trim() && !/^\s*\[/.test(nextLine) && !nextLine.trim().split(/\s+/).every(function (t) { return CHORD_TOKEN.test(t); });
+        if (nextIsLyric) {
+          blocks.push({ type: "line", chords: pairs, text: nextLine.trim() });
+          i++;
+        } else {
+          blocks.push({ type: "chordsonly", list: tokens });
+        }
+        prevChords = null;
+        continue;
+      }
+      blocks.push({ type: "line", chords: [], text: cl.trim() });
+    }
+
+    return { title: title, artist: artist, chords: chords, strumming: strumming, blocks: blocks };
+  }
+
+  /* ---------- Blocks -> markdown in the site format ---------- */
+
+  function inlineChords(line) {
+    var text = line.text;
+    var sorted = line.chords.slice().sort(function (a, b) { return b.pos - a.pos; });
+    sorted.forEach(function (c) {
+      var pos = Math.max(0, Math.min(text.length, c.pos));
+      text = text.slice(0, pos) + "[" + c.name + "]" + text.slice(pos);
+    });
+    return text;
+  }
+
+  function blocksToMd(p, slug) {
+    var out = ["# " + (p.title || "Titre") + " - " + (p.artist || "Interprète"), "", "## Accords:"];
+    p.chords.forEach(function (c) {
+      var frets = c.ukeId || ukeFretsFor(c.name);
+      out.push(frets
+        ? '<uke-chord name="' + c.name + '" frets="' + frets + '"></uke-chord>'
+        : '<uke-chord name="' + c.name + '"></uke-chord>');
+    });
+    if (!p.chords.length) out.push("(aucun diagramme trouvé)");
+    out.push("", "## Instructions:");
+    if (p.strumming.length) {
+      p.strumming.forEach(function (s) {
+        out.push("- Rythmique " + s.part + " : " + s.bpm + " bpm" + (s.count ? " — " + s.count : ""));
+      });
+    } else {
+      out.push("- (aucune rythmique indiquée sur la page)");
+    }
+    out.push("", "## Paroles:", "");
+
+    var highlight = false;
+    p.blocks.forEach(function (b) {
+      if (b.type === "section") {
+        if (highlight) { out.push(":::"); highlight = false; }
+        var name = b.name, label = name, mm;
+        if (/^verse/i.test(name)) label = "Couplet" + ((mm = name.match(/\d+/)) ? " " + mm[0] : "");
+        else if (/^chorus/i.test(name)) label = "Refrain";
+        else if (/^intro/i.test(name)) label = "Intro";
+        else if (/^bridge/i.test(name)) label = "Pont";
+        else if (/^outro/i.test(name)) label = "Outro";
+        else if (/^pre.?chorus/i.test(name)) label = "Pré-refrain";
+        if (label === "Refrain") { out.push(":::highlight"); highlight = true; }
+        out.push("### " + label, "");
+      } else if (b.type === "chordsonly") {
+        out.push("[[" + b.list.join(" ") + "]]", "");
+      } else if (b.type === "line") {
+        out.push(inlineChords(b), "");
+      }
+    });
+    if (highlight) out.push(":::");
+    return out.join("\n");
+  }
+
+  /* ---------- Fetch with CORS-proxy fallbacks ---------- */
+
+  var PROXIES = [
+    { via: "allorigins", url: function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); }, mode: "html" },
+    { via: "corsproxy", url: function (u) { return "https://corsproxy.io/?" + encodeURIComponent(u); }, mode: "html" },
+    { via: "jina reader", url: function (u) { return "https://r.jina.ai/" + u; }, mode: "text" }
+  ];
+
+  function fetchWithTimeout(url, ms) {
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, ms);
+    return fetch(url, { signal: ctrl.signal }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    });
+  }
+
+  function importUrl(rawUrl) {
+    var url = rawUrl.trim();
+    if (!/^https?:\/\//.test(url)) url = "https://" + url;
+    setStatus("récupération de la page…", false);
+    var attempt = 0;
+    function tryNext() {
+      if (attempt >= PROXIES.length) {
+        setStatus("échec: impossible de récupérer la page (CORS/proxy). Collez plutôt le lien depuis un navigateur avec une extension CORS, ou réessayez plus tard.", true);
+        return Promise.resolve();
+      }
+      var p = PROXIES[attempt++];
+      setStatus("récupération via " + p.via + "…", false);
+      return fetchWithTimeout(p.url(url), 25000).then(function (text) {
+        if (!text || text.length < 500) throw new Error("réponse trop courte");
+        var parsed = p.mode === "text" ? parseReaderText(text) : parseUgHtml(text);
+        if (!parsed.blocks || !parsed.blocks.length) throw new Error("contenu non reconnu");
+        return { parsed: parsed, via: p.via };
+      }).then(function (res) {
+        var slug = url.split("/").filter(Boolean).pop() || "import-ug";
+        var md = blocksToMd(res.parsed, slug);
+        els.md.value = md;
+        els.dlMd.disabled = false;
+        els.copyBtn.disabled = false;
+        setStatus("importé via " + res.via + " — " + res.parsed.blocks.length + " blocs, " + res.parsed.chords.length + " accords", false);
+        renderPreview(slug);
+      }).catch(function () { tryNext(); });
+    }
+    return tryNext();
+  }
+
+  /* ---------- UI wiring (browser only) ---------- */
+
+  var els = null;
+  function setStatus(msg, isErr) {
+    if (els) { els.status.textContent = msg; els.status.className = isErr ? "err" : ""; }
+  }
+  function renderPreview(slug) {
+    if (!els || !window.renderSong) return;
+    try { els.preview.srcdoc = window.renderSong(els.md.value, slug || "import"); }
+    catch (e) { setStatus("erreur aperçu: " + e.message, true); }
+  }
+
+  if (typeof document !== "undefined" && document.getElementById("ug-url")) {
+    els = {
+      url: document.getElementById("ug-url"),
+      importBtn: document.getElementById("import-btn"),
+      status: document.getElementById("status"),
+      md: document.getElementById("md"),
+      preview: document.getElementById("preview"),
+      dlMd: document.getElementById("dl-md"),
+      copyBtn: document.getElementById("copy-btn")
+    };
+    els.importBtn.addEventListener("click", function () { importUrl(els.url.value); });
+    els.url.addEventListener("keydown", function (e) { if (e.key === "Enter") importUrl(els.url.value); });
+    var timer = null;
+    els.md.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { renderPreview("import"); }, 350);
+    });
+    els.dlMd.addEventListener("click", function () {
+      var name = (els.url.value.split("/").filter(Boolean).pop() || "import-ug") + ".md";
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([els.md.value], { type: "text/markdown" }));
+      a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+    els.copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(els.md.value).then(function () {
+        setStatus("markdown copié !", false);
+      });
+    });
+  }
+
+  if (typeof module !== "undefined") {
+    module.exports = { parseUgHtml: parseUgHtml, parseWiki: parseWiki, parseReaderText: parseReaderText, blocksToMd: blocksToMd, inlineChords: inlineChords, ukeFretsFor: ukeFretsFor };
+  }
+})();
+</script>
+<script src="../sw-register.js" defer></script>
+</body>
+</html>
