@@ -284,6 +284,9 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
     var sorted = line.chords.slice().sort(function (a, b) { return b.pos - a.pos; });
     sorted.forEach(function (c) {
       var pos = Math.max(0, Math.min(text.length, c.pos));
+      // UG aligns chords with spaces on the line above, so the column can land
+      // mid-word: snap back to the start of the word, like hand-written [C]word
+      while (pos > 0 && !/\s/.test(text[pos - 1])) pos--;
       text = text.slice(0, pos) + "[" + c.name + "]" + text.slice(pos);
     });
     return text;
