@@ -158,14 +158,25 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
         continue;
       }
 
-      // bare chord line outside [tab], e.g. "[ch]G[/ch] [ch]B[/ch]" under [Intro]
+      // [ch] outside [tab]: bare chord line, or inline chords inside the text
       if (line.indexOf("[ch]") >= 0) {
-        var names = [], reC = /\[ch\]([^\]]+)\[\/ch\]/g, mc;
-        while ((mc = reC.exec(line))) names.push(mc[1]);
-        if (names.length) blocks.push({ type: "chordsonly", list: names });
+        var stripped = line.replace(/\[ch\][^\]]*\[\/ch\]/g, "");
+        if (!stripped.trim()) {
+          var names = [], reC = /\[ch\]([^\]]+)\[\/ch\]/g, mc;
+          while ((mc = reC.exec(line))) names.push(mc[1]);
+          if (names.length) blocks.push({ type: "chordsonly", list: names });
+        } else {
+          blocks.push({ type: "line", chords: [], text: line.replace(/\[ch\]([^\]]+)\[\/ch\]/g, "[$1]") });
+        }
         i++;
         continue;
       }
+
+      // ChordPro directives: {soc}/{eoc} chorus, {comment: X} sections
+      if (/^\s*\{\s*soc\s*\}/i.test(line)) { blocks.push({ type: "section", name: "Chorus" }); i++; continue; }
+      if (/^\s*\{\s*eoc\s*\}/i.test(line)) { blocks.push({ type: "endhighlight" }); i++; continue; }
+      var cmt = line.match(/^\s*\{\s*comment\s*:\s*([^}]+?)\s*\}/i);
+      if (cmt) { blocks.push({ type: "section", name: cmt[1].trim() }); i++; continue; }
 
       // section marker, optional trailing note like "[Chorus] (play loud)"
       var sec = line.match(/^\s*\[([^\]]+)\](\s*\([^)]*\))?\s*$/);
@@ -335,7 +346,9 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
 
     var highlight = false;
     p.blocks.forEach(function (b) {
-      if (b.type === "section") {
+      if (b.type === "endhighlight") {
+        if (highlight) { out.push(":::"); highlight = false; }
+      } else if (b.type === "section") {
         if (highlight) { out.push(":::"); highlight = false; }
         var name = b.name, label = name, mm;
         if (/^verse/i.test(name)) label = "Couplet" + ((mm = name.match(/\d+/)) ? " " + mm[0] : "");
@@ -449,22 +462,37 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
 
     // Bookmarklet: run ON the UG page, it extracts the payload there (same
     // origin, no CORS) and opens this tool with the data in the URL hash.
-    var BOOKMARKLET = `javascript:(function(){
+    // Self-contained function; its source becomes the bookmarklet via toString()
+    function ugBookmarklet() {
       var h = document.documentElement.outerHTML
-        .replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+        .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
       var o = {}, m;
-      function g(re){ m = h.match(re); return m ? m[1] : ''; }
+      function g(re) { m = h.match(re); return m ? m[1] : ""; }
       o.song = g(/"song_name":"([^"]+)"/);
       o.artist = g(/"artist_name":"([^"]+)"/);
-      o.content = g(/wiki_tab":\\{"content":"([\\s\\S]*?)","type"/).replace(/\\\\r\\\\n/g,'\\n').replace(/\\\\n/g,'\\n').replace(/\\\\"/g,'"');
+      o.content = g(/wiki_tab":\{"content":"([\s\S]*?)","type"/) || g(/"content":"(\[tab\][\s\S]*?)","/);
+      o.content = (o.content || "").replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"');
+      if (!o.content && typeof UGAPP !== "undefined") {
+        try {
+          (function walk(v, d) {
+            if (!v || d > 6) return;
+            if (typeof v === "string") {
+              if ((v.indexOf("[ch]") >= 0 || v.indexOf("[tab]") >= 0) && v.length > o.content.length) o.content = v;
+              return;
+            }
+            if (typeof v === "object") for (var k in v) walk(v[k], d + 1);
+          })(UGAPP, 0);
+        } catch (e) {}
+      }
       o.strummingPairs = [];
-      var reS = /"part":"([^"]*)"[\\s\\S]{0,200}?"bpm":(\\d+)/g;
+      var reS = /"part":"([^"]*)"[\s\S]{0,200}?"bpm":(\d+)/g;
       while ((m = reS.exec(h))) o.strummingPairs.push({ part: m[1], bpm: m[2] });
       o.ukeIds = {};
-      var re = /"([A-G][#b]?[A-Za-z0-9#b]*)":\\[\\{[\\s\\S]{0,120}?"id":"(\\d{4})"/g;
-      while ((m = re.exec(h))) o.ukeIds[m[1]] = m[2];
-      location.href = 'https://dancing-skeletons.github.io/tools/import-ug.html#data=' + encodeURIComponent(JSON.stringify(o));
-    })()`;
+      var reI = /"([A-G][#b]?[A-Za-z0-9#b]*)":\[\{[\s\S]{0,120}?"id":"(\d{4})"/g;
+      while ((m = reI.exec(h))) o.ukeIds[m[1]] = m[2];
+      location.href = "https://dancing-skeletons.github.io/tools/import-ug.html#data=" + encodeURIComponent(JSON.stringify(o));
+    }
+    document.getElementById("bookmarklet").href = "javascript:(" + ugBookmarklet.toString() + ")()";
     document.getElementById("bookmarklet").href = BOOKMARKLET;
 
     // If we were opened by the bookmarklet, the data is in the URL hash.
@@ -474,7 +502,7 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
       try {
         var payload = JSON.parse(decodeURIComponent(m[1]));
         var parsed = payloadToParsed(payload);
-        if (!parsed.blocks.length) throw new Error("aucun bloc reconnu");
+        if (!parsed.blocks.length) throw new Error("aucun bloc reconnu (contenu extrait: " + (payload.content || "").length + " car.)  la page est peut-�tre une variante non support�e ou une page de connexion");
         els.md.value = blocksToMd(parsed, "import-ug");
         els.dlMd.disabled = false;
         els.copyBtn.disabled = false;

@@ -2,7 +2,7 @@
 // indexing.js injects the cache version (build timestamp) and the list of
 // song pages to precache, replacing __CACHE_VERSION__ / __PRECACHE_URLS__.
 
-const CACHE = 'dusc-1796575191162';
+const CACHE = 'dusc-1796575569218';
 
 const CORE = [
   './',
