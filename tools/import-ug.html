@@ -50,6 +50,9 @@
   <h1>Import Ultimate Guitar</h1>
   <p class="sub">Collez un lien de page « chords » (ex. …/tab/radiohead/creep-chords-4169) — la page est convertie au format du site :
   diagrammes <code>&lt;uke-chord&gt;</code>, rythmique, sections <code>### Couplet</code> / <code>:::highlight</code> refrain, accords en ligne <code>[C]</code>.</p>
+  <p class="hint" style="margin:0 0 1rem">Astuce CORS : glissez ce bouton dans la barre de favoris, puis cliquez dessus <em>directement sur la page Ultimate Guitar</em>
+  (le navigateur ne peut pas lire une autre site depuis ici, mais un favori exécute le code <em>sur</em> la page UG) :
+  <a id="bookmarklet" href="#" style="font-weight:700;white-space:nowrap">Bookmarklet « Importer la page UG »</a></p>
 
   <div class="topbar">
     <div class="field">
@@ -176,37 +179,56 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
 
   /* ---------- HTML page parser ---------- */
 
-  function parseUgHtml(html) {
-    var title = "", artist = "";
+  /* ---------- Payload extraction / parsing ----------
+     A payload is the compact set of fields the bookmarklet can grab on the
+     UG page itself: { song, artist, content, strummings, ukeIds }.          */
+
+  function extractPayloadFromHtml(html) {
+    var p = { song: "", artist: "", content: "", strummingPairs: null, ukeIds: {} };
     var m = html.match(/&quot;song_name&quot;:&quot;([^&]*)&quot;/) || html.match(/"song_name":"([^"]+)"/);
-    if (m) title = decodeEntities(m[1]);
+    if (m) p.song = m[1];
     m = html.match(/&quot;artist_name&quot;:&quot;([^&]*)&quot;/) || html.match(/"artist_name":"([^"]+)"/);
-    if (m) artist = decodeEntities(m[1]);
-    if (!title) { m = html.match(/<title>([^<]+)<\/title>/); if (m) title = decodeEntities(m[1]).replace(/\s*\|.*$/, "").replace(/\s*(Chords|Tabs?)\s*$/i, "").trim(); }
-
-    // uke applicature: 4-digit chord ids, e.g. "G":[{..."id":"0232"...}]
-    var ukeIds = {};
+    if (m) p.artist = m[1];
+    m = html.match(/wiki_tab&quot;:\{&quot;content&quot;:&quot;([\s\S]*?)&quot;,&quot;/)
+        || html.match(/"content"\s*:\s*"(\[tab\][\s\S]*?)"\s*,\s*"type"/);
+    if (m) p.content = m[1];
+    var reStr0 = /&quot;part&quot;:&quot;([^&]*)&quot;[\s\S]{0,200}?&quot;bpm&quot;:(\d+)/g, m0;
+    p.strummingPairs = [];
+    while ((m0 = reStr0.exec(html))) p.strummingPairs.push({ part: m0[1], bpm: m0[2] });
     var reId = /&quot;([A-G][#b]?[A-Za-z0-9#b]*)&quot;:\[\{[\s\S]{0,120}?&quot;id&quot;:&quot;(\d{4})&quot;/g;
-    while ((m = reId.exec(html))) ukeIds[m[1]] = m[2];
+    while ((m = reId.exec(html))) p.ukeIds[m[1]] = m[2];
+    return p;
+  }
 
-    // strumming parts + bpm
+  function payloadToParsed(p) {
+    var content = decodeEntities(p.content || "")
+      .replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"');
     var strumming = [];
-    var reStr = /&quot;part&quot;:&quot;([^&]*)&quot;[\s\S]{0,300}?&quot;bpm&quot;:(\d+)/g;
-    while ((m = reStr.exec(html))) strumming.push({ part: decodeEntities(m[1]), bpm: m[2] });
-
-    // wiki_tab content
-    var content = "";
-    m = html.match(/wiki_tab&quot;:\{&quot;content&quot;:&quot;([\s\S]*?)&quot;,&quot;/);
-    if (m) {
-      content = decodeEntities(m[1]).replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"');
+    if (p.strummingPairs && p.strummingPairs.length) {
+      p.strummingPairs.forEach(function (s2) { strumming.push({ part: decodeEntities(s2.part), bpm: s2.bpm }); });
     } else {
-      m = html.match(/"content"\s*:\s*"(\[tab\][\s\S]*?)"\s*,\s*"type"/);
-      if (m) content = m[1].replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\"/g, '"').replace(/&#39;/g, "'");
+      var strBlob = decodeEntities(p.strummings || "").replace(/\\/g, "");
+      var reStr = /"part"\s*:\s*"([^"]*)"[\s\S]{0,300}?"bpm"\s*:\s*(\d+)/g, m;
+      while ((m = reStr.exec(strBlob))) strumming.push({ part: m[1], bpm: m[2] });
     }
 
     var parsed = parseWiki(content);
+    // some pages have no chord-diagram block: collect chord names from the lyrics
+    if (!parsed.chords.length) {
+      var seen = {}, list = [];
+      parsed.blocks.forEach(function (b) {
+        var names = b.type === "chordsonly" ? b.list : (b.chords || []).map(function (c) { return c.name; });
+        names.forEach(function (n) { if (!seen[n]) { seen[n] = 1; list.push({ name: n }); } });
+      });
+      parsed.chords = list;
+    }
+    var ukeIds = p.ukeIds || {};
     parsed.chords.forEach(function (c) { if (ukeIds[c.name]) c.ukeId = ukeIds[c.name]; });
-    return { title: title, artist: artist, chords: parsed.chords, strumming: strumming, blocks: parsed.blocks };
+    return { title: p.song || "", artist: p.artist || "", chords: parsed.chords, strumming: strumming, blocks: parsed.blocks };
+  }
+
+  function parseUgHtml(html) {
+    return payloadToParsed(extractPayloadFromHtml(html));
   }
 
   /* ---------- Reader-proxy (r.jina.ai) text parser ---------- */
@@ -424,10 +446,51 @@ window.siteCSS = ":root {\n    --font-scale: 1;\n}\n\nbody {\n  font-family: \"J
         setStatus("markdown copié !", false);
       });
     });
+
+    // Bookmarklet: run ON the UG page, it extracts the payload there (same
+    // origin, no CORS) and opens this tool with the data in the URL hash.
+    var BOOKMARKLET = `javascript:(function(){
+      var h = document.documentElement.outerHTML
+        .replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+      var o = {}, m;
+      function g(re){ m = h.match(re); return m ? m[1] : ''; }
+      o.song = g(/"song_name":"([^"]+)"/);
+      o.artist = g(/"artist_name":"([^"]+)"/);
+      o.content = g(/wiki_tab":\\{"content":"([\\s\\S]*?)","type"/).replace(/\\\\r\\\\n/g,'\\n').replace(/\\\\n/g,'\\n').replace(/\\\\"/g,'"');
+      o.strummingPairs = [];
+      var reS = /"part":"([^"]*)"[\\s\\S]{0,200}?"bpm":(\\d+)/g;
+      while ((m = reS.exec(h))) o.strummingPairs.push({ part: m[1], bpm: m[2] });
+      o.ukeIds = {};
+      var re = /"([A-G][#b]?[A-Za-z0-9#b]*)":\\[\\{[\\s\\S]{0,120}?"id":"(\\d{4})"/g;
+      while ((m = re.exec(h))) o.ukeIds[m[1]] = m[2];
+      location.href = 'https://dancing-skeletons.github.io/tools/import-ug.html#data=' + encodeURIComponent(JSON.stringify(o));
+    })()`;
+    document.getElementById("bookmarklet").href = BOOKMARKLET;
+
+    // If we were opened by the bookmarklet, the data is in the URL hash.
+    function fromHash() {
+      var m = location.hash.match(/^#data=(.+)$/);
+      if (!m) return false;
+      try {
+        var payload = JSON.parse(decodeURIComponent(m[1]));
+        var parsed = payloadToParsed(payload);
+        if (!parsed.blocks.length) throw new Error("aucun bloc reconnu");
+        els.md.value = blocksToMd(parsed, "import-ug");
+        els.dlMd.disabled = false;
+        els.copyBtn.disabled = false;
+        setStatus("extrait via le bookmarklet — " + parsed.blocks.length + " blocs, " + parsed.chords.length + " accords", false);
+        renderPreview("import-ug");
+        return true;
+      } catch (e) {
+        setStatus("données invalides dans l'URL: " + e.message, true);
+        return false;
+      }
+    }
+    fromHash();
   }
 
   if (typeof module !== "undefined") {
-    module.exports = { parseUgHtml: parseUgHtml, parseWiki: parseWiki, parseReaderText: parseReaderText, blocksToMd: blocksToMd, inlineChords: inlineChords, ukeFretsFor: ukeFretsFor };
+    module.exports = { parseUgHtml: parseUgHtml, extractPayloadFromHtml: extractPayloadFromHtml, payloadToParsed: payloadToParsed, parseWiki: parseWiki, parseReaderText: parseReaderText, blocksToMd: blocksToMd, inlineChords: inlineChords, ukeFretsFor: ukeFretsFor };
   }
 })();
 </script>
