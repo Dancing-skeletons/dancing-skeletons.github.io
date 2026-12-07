@@ -1,0 +1,617 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ain't no sunshine (Tien Dat) - Bill Withers</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://pianosnake.github.io/uke-chord/webcomponents-lite.min.js"></script>
+<script src="https://pianosnake.github.io/uke-chord/uke-chord.js"></script>
+<script src="https://www.verovio.org/javascript/latest/verovio-toolkit.js"></script>
+<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../sw-register.js" defer></script>
+<style>
+  /* Hover label on chord diagrams: "shape/max" for click cycling.
+     Absolutely positioned corner badge -> takes NO layout space and
+     never overlaps the text below (paints over the diagram itself). */
+  uke-chord[data-label] {
+    display: inline-block;
+    position: relative;
+  }
+  uke-chord[data-label]::after {
+    content: attr(data-label);
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateY(-100%);
+    padding: 0 4px;
+    border-radius: 4px;
+    background: rgba(76, 107, 139, 0.92);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65em;
+    font-weight: 600;
+    line-height: 1.3;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  uke-chord[data-label]:hover::after {
+    display: block;
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<button id="controls-handle" title="Afficher/masquer les contrÃ´les">☰</button>
+
+
+<div id="controls-container">
+
+  <div class="control-group">
+    <label for="font-size"><strong>Taille texte</strong></label>
+    <input id="font-size" type="range" min="0.7" max="1.5" step="0.05" value="1">
+  </div>
+
+  <button id="toggle-columns">Colonnes</button>
+
+
+  <div class="control-group">
+    <label class="control-checkbox">
+      <input type="checkbox" id="chord-toggle" checked> Accords
+    </label>
+    <input type="range" id="chord-size" min="0.4" max="1.2" step="0.05" value="1">
+  </div>
+
+  <div class="control-group">
+    <label class="control-checkbox">
+      <input type="checkbox" id="score-toggle" checked> Partition
+    </label>
+    <input type="range" id="score-size" min="0.2" max="1.6" step="0.05" value="1">
+  </div>
+
+  <div id="transpose-controls">
+    <button id="transpose-down">−</button>
+    <div id="transpose-level">0</div>
+    <button id="transpose-up">+</button>
+  </div>
+</div>
+
+<div id="content" class="two-column">
+<h1>Ain't no sunshine (Tien Dat) - Bill Withers</h1>
+<h2>Accords:</h2>
+<p><uke-chord name="Am" frets="x02210" data-original-name="Am" data-custom="1" data-original-frets="x02210" size="1" class="chord-diagram"></uke-chord>
+<uke-chord name="Em" frets="022000" data-original-name="Em" data-custom="1" data-original-frets="022000" size="1" class="chord-diagram"></uke-chord>
+<uke-chord name="G" frets="320003" data-original-name="G" data-custom="1" data-original-frets="320003" size="1" class="chord-diagram"></uke-chord>
+<uke-chord name="Dm" frets="xx0231" data-original-name="Dm" data-custom="1" data-original-frets="xx0231" size="1" class="chord-diagram"></uke-chord></p>
+<h2>Instructions:</h2>
+<ul>
+<li>Strumming:  <pre class="tableau">
+  1 & 2 & 3 & 4 & 
+  ▼   ▾   ▼   ▾ ▴
+  </pre>
+</li>
+</ul>
+<div class="verovio-block" data-musicxml="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3C!DOCTYPE%20score-partwise%20PUBLIC%20%22-%2F%2FRecordare%2F%2FDTD%20MusicXML%204.0%20Partwise%2F%2FEN%22%20%22http%3A%2F%2Fwww.musicxml.org%2Fdtds%2Fpartwise.dtd%22%3E%0A%3Cscore-partwise%20version%3D%224.0%22%3E%0A%20%20%3Cidentification%3E%0A%20%20%20%20%3Cencoding%3E%0A%20%20%20%20%20%20%3Csoftware%3EMuseScore%20Studio%204.7.7%3C%2Fsoftware%3E%0A%20%20%20%20%20%20%3Cencoding-date%3E2026-12-07%3C%2Fencoding-date%3E%0A%20%20%20%20%20%20%3Csupports%20element%3D%22accidental%22%20type%3D%22yes%22%2F%3E%0A%20%20%20%20%20%20%3Csupports%20element%3D%22beam%22%20type%3D%22yes%22%2F%3E%0A%20%20%20%20%20%20%3Csupports%20element%3D%22print%22%20attribute%3D%22new-page%22%20type%3D%22yes%22%20value%3D%22yes%22%2F%3E%0A%20%20%20%20%20%20%3Csupports%20element%3D%22print%22%20attribute%3D%22new-system%22%20type%3D%22yes%22%20value%3D%22yes%22%2F%3E%0A%20%20%20%20%20%20%3Csupports%20element%3D%22stem%22%20type%3D%22yes%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fencoding%3E%0A%20%20%20%20%3Cmiscellaneous%3E%0A%20%20%20%20%20%20%3Cmiscellaneous-field%20name%3D%22creationDate%22%3E2026-12-07%3C%2Fmiscellaneous-field%3E%0A%20%20%20%20%20%20%3Cmiscellaneous-field%20name%3D%22platform%22%3ELinux%3C%2Fmiscellaneous-field%3E%0A%20%20%20%20%20%20%3C%2Fmiscellaneous%3E%0A%20%20%20%20%3C%2Fidentification%3E%0A%20%20%3Cdefaults%3E%0A%20%20%20%20%3Cscaling%3E%0A%20%20%20%20%20%20%3Cmillimeters%3E7%3C%2Fmillimeters%3E%0A%20%20%20%20%20%20%3Ctenths%3E40%3C%2Ftenths%3E%0A%20%20%20%20%20%20%3C%2Fscaling%3E%0A%20%20%20%20%3Cpage-layout%3E%0A%20%20%20%20%20%20%3Cpage-height%3E1596.57%3C%2Fpage-height%3E%0A%20%20%20%20%20%20%3Cpage-width%3E1233.71%3C%2Fpage-width%3E%0A%20%20%20%20%20%20%3Cpage-margins%20type%3D%22even%22%3E%0A%20%20%20%20%20%20%20%20%3Cleft-margin%3E85.7143%3C%2Fleft-margin%3E%0A%20%20%20%20%20%20%20%20%3Cright-margin%3E85.7143%3C%2Fright-margin%3E%0A%20%20%20%20%20%20%20%20%3Ctop-margin%3E85.7143%3C%2Ftop-margin%3E%0A%20%20%20%20%20%20%20%20%3Cbottom-margin%3E85.7143%3C%2Fbottom-margin%3E%0A%20%20%20%20%20%20%20%20%3C%2Fpage-margins%3E%0A%20%20%20%20%20%20%3Cpage-margins%20type%3D%22odd%22%3E%0A%20%20%20%20%20%20%20%20%3Cleft-margin%3E85.7143%3C%2Fleft-margin%3E%0A%20%20%20%20%20%20%20%20%3Cright-margin%3E85.7143%3C%2Fright-margin%3E%0A%20%20%20%20%20%20%20%20%3Ctop-margin%3E85.7143%3C%2Ftop-margin%3E%0A%20%20%20%20%20%20%20%20%3Cbottom-margin%3E85.7143%3C%2Fbottom-margin%3E%0A%20%20%20%20%20%20%20%20%3C%2Fpage-margins%3E%0A%20%20%20%20%20%20%3C%2Fpage-layout%3E%0A%20%20%20%20%3Cappearance%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22light%20barline%22%3E1.8%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22heavy%20barline%22%3E5.5%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22beam%22%3E5%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22bracket%22%3E4.5%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22dashes%22%3E1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22enclosure%22%3E1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22ending%22%3E1.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22extend%22%3E1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22leger%22%3E1.6%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22pedal%22%3E1.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22octave%20shift%22%3E1.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22slur%20middle%22%3E2.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22slur%20tip%22%3E0.5%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22staff%22%3E1.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22stem%22%3E1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22tie%20middle%22%3E2.1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22tie%20tip%22%3E0.5%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22tuplet%20bracket%22%3E1%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cline-width%20type%3D%22wedge%22%3E1.2%3C%2Fline-width%3E%0A%20%20%20%20%20%20%3Cnote-size%20type%3D%22cue%22%3E70%3C%2Fnote-size%3E%0A%20%20%20%20%20%20%3Cnote-size%20type%3D%22grace%22%3E70%3C%2Fnote-size%3E%0A%20%20%20%20%20%20%3Cnote-size%20type%3D%22grace-cue%22%3E49%3C%2Fnote-size%3E%0A%20%20%20%20%20%20%3C%2Fappearance%3E%0A%20%20%20%20%3Cmusic-font%20font-family%3D%22Leland%22%2F%3E%0A%20%20%20%20%3Cword-font%20font-family%3D%22Edwin%22%20font-size%3D%2210%22%2F%3E%0A%20%20%20%20%3Clyric-font%20font-family%3D%22Edwin%22%20font-size%3D%2210%22%2F%3E%0A%20%20%20%20%3C%2Fdefaults%3E%0A%20%20%3Cpart-list%3E%0A%20%20%20%20%3Cscore-part%20id%3D%22P1%22%3E%0A%20%20%20%20%20%20%3Cpart-name%3E%3C%2Fpart-name%3E%0A%20%20%20%20%20%20%3Cpart-abbreviation%3E%3C%2Fpart-abbreviation%3E%0A%20%20%20%20%20%20%3Cscore-instrument%20id%3D%22P1-I1%22%3E%0A%20%20%20%20%20%20%20%20%3Cinstrument-name%3EAcoustic%20Guitar%3C%2Finstrument-name%3E%0A%20%20%20%20%20%20%20%20%3Cinstrument-sound%3Epluck.guitar.acoustic%3C%2Finstrument-sound%3E%0A%20%20%20%20%20%20%20%20%3C%2Fscore-instrument%3E%0A%20%20%20%20%20%20%3Cmidi-device%20id%3D%22P1-I1%22%20port%3D%221%22%3E%3C%2Fmidi-device%3E%0A%20%20%20%20%20%20%3Cmidi-instrument%20id%3D%22P1-I1%22%3E%0A%20%20%20%20%20%20%20%20%3Cmidi-channel%3E1%3C%2Fmidi-channel%3E%0A%20%20%20%20%20%20%20%20%3Cmidi-program%3E26%3C%2Fmidi-program%3E%0A%20%20%20%20%20%20%20%20%3Cvolume%3E78.7402%3C%2Fvolume%3E%0A%20%20%20%20%20%20%20%20%3Cpan%3E0%3C%2Fpan%3E%0A%20%20%20%20%20%20%20%20%3C%2Fmidi-instrument%3E%0A%20%20%20%20%20%20%3C%2Fscore-part%3E%0A%20%20%20%20%3C%2Fpart-list%3E%0A%20%20%3Cpart%20id%3D%22P1%22%3E%0A%20%20%20%20%3Cmeasure%20number%3D%221%22%20width%3D%22310.65%22%3E%0A%20%20%20%20%20%20%3Cprint%3E%0A%20%20%20%20%20%20%20%20%3Csystem-layout%3E%0A%20%20%20%20%20%20%20%20%20%20%3Csystem-margins%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cleft-margin%3E156.59%3C%2Fleft-margin%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cright-margin%3E0%3C%2Fright-margin%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsystem-margins%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctop-system-distance%3E170%3C%2Ftop-system-distance%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fsystem-layout%3E%0A%20%20%20%20%20%20%20%20%3C%2Fprint%3E%0A%20%20%20%20%20%20%3Cattributes%3E%0A%20%20%20%20%20%20%20%20%3Cdivisions%3E8%3C%2Fdivisions%3E%0A%20%20%20%20%20%20%20%20%3Ckey%20print-object%3D%22no%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cfifths%3E0%3C%2Ffifths%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fkey%3E%0A%20%20%20%20%20%20%20%20%3Ctime%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cbeats%3E3%3C%2Fbeats%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cbeat-type%3E4%3C%2Fbeat-type%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Ftime%3E%0A%20%20%20%20%20%20%20%20%3Cclef%3E%0A%20%20%20%20%20%20%20%20%20%20%3Csign%3EG%3C%2Fsign%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cline%3E2%3C%2Fline%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fclef%3E%0A%20%20%20%20%20%20%20%20%3Cstaff-details%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-lines%3E6%3C%2Fstaff-lines%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3EE%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E2%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%222%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3EA%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E2%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%223%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3ED%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E3%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%224%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3EG%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E3%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%225%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3EB%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E3%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-tuning%20line%3D%226%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-step%3EE%3C%2Ftuning-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctuning-octave%3E4%3C%2Ftuning-octave%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-tuning%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstaff-size%3E150%3C%2Fstaff-size%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fstaff-details%3E%0A%20%20%20%20%20%20%20%20%3C%2Fattributes%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2281.68%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EE%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eforward%20hook%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E4%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22102.95%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22134.85%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Carticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstaccato%20default-x%3D%225.93%22%20default-y%3D%224.55%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Farticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22166.75%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22198.65%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EB%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22230.55%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22start%22%20bezier-x%3D%2223.596715%22%20bezier-y%3D%2217.245137%22%20number%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22261%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3Cmeasure%20number%3D%222%22%20width%3D%22438.65%22%3E%0A%20%20%20%20%20%20%3Cattributes%3E%0A%20%20%20%20%20%20%20%20%3Ctime%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cbeats%3E4%3C%2Fbeats%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cbeat-type%3E4%3C%2Fbeat-type%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Ftime%3E%0A%20%20%20%20%20%20%20%20%3C%2Fattributes%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2236.92%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22stop%22%20number%3D%221%22%20bezier-x%3D%22-23.596715%22%20bezier-y%3D%2217.245137%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2268.82%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22115.22%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E16%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Ehalf%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22186.99%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22218.9%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22268.2%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EE%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E4%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22289.47%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22310.74%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22358.59%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22390.49%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EB%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22411.76%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3Cmeasure%20number%3D%223%22%20width%3D%22156.4%22%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2212.5%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E16%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Ehalf%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2282.82%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E16%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Ehalf%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3Cmeasure%20number%3D%224%22%20width%3D%22534.15%22%3E%0A%20%20%20%20%20%20%3Cprint%20new-system%3D%22yes%22%3E%0A%20%20%20%20%20%20%20%20%3Csystem-layout%3E%0A%20%20%20%20%20%20%20%20%20%20%3Csystem-margins%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cleft-margin%3E55.72%3C%2Fleft-margin%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cright-margin%3E0%3C%2Fright-margin%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsystem-margins%3E%0A%20%20%20%20%20%20%20%20%20%20%3Csystem-distance%3E235%3C%2Fsystem-distance%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fsystem-layout%3E%0A%20%20%20%20%20%20%20%20%3C%2Fprint%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2212.5%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2274.2%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22100.97%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22127.74%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Carticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstaccato%20default-x%3D%225.93%22%20default-y%3D%224.55%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Farticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22154.52%22%20default-y%3D%220%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EE%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E1%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22194.68%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3ED%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E3%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22212.53%22%20default-y%3D%220%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EE%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E1%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22230.38%22%20default-y%3D%220%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EE%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22start%22%20bezier-x%3D%2213.040245%22%20bezier-y%3D%225.505111%22%20number%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E1%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22270.54%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3ED%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Ctie%20type%3D%22start%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctied%20type%3D%22start%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22stop%22%20number%3D%221%22%20bezier-x%3D%22-5.441188%22%20bezier-y%3D%2213.067047%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Carticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstaccato%20default-x%3D%225.93%22%20default-y%3D%224.55%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Farticulations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E3%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22310.7%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3ED%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Ctie%20type%3D%22stop%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctied%20type%3D%22stop%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E3%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22337.47%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22355.32%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3ED%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E3%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22373.17%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22start%22%20bezier-x%3D%2213.775158%22%20bezier-y%3D%225.997259%22%20number%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22413.33%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cslur%20type%3D%22stop%22%20number%3D%221%22%20bezier-x%3D%22-6.470728%22%20bezier-y%3D%2213.559195%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22453.49%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22493.65%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3Cmeasure%20number%3D%225%22%20width%3D%22278.85%22%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2212.5%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E8%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2272.74%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2290.59%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3ED%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E1%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E32nd%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%223%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E3%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22108.44%22%20default-y%3D%22-15%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EC%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E4%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E12%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Equarter%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cdot%20default-x%3D%22119.48%22%20default-y%3D%22-10%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E2%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E1%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22184.8%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Ebegin%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Eforward%20hook%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22211.58%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EG%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E4%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Eeighth%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Econtinue%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E0%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22251.74%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E2%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3E16th%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%221%22%3Eend%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cbeam%20number%3D%222%22%3Ebackward%20hook%3C%2Fbeam%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3Cmeasure%20number%3D%226%22%20width%3D%22193.56%22%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%2212.5%22%20default-y%3D%22-30%22%3E%0A%20%20%20%20%20%20%20%20%3Cpitch%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstep%3EA%3C%2Fstep%3E%0A%20%20%20%20%20%20%20%20%20%20%3Coctave%3E3%3C%2Foctave%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpitch%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E16%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Ehalf%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3Cstem%3Edown%3C%2Fstem%3E%0A%20%20%20%20%20%20%20%20%3Cnotations%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstring%3E3%3C%2Fstring%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cfret%3E2%3C%2Ffret%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftechnical%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fnotations%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3Cnote%20default-x%3D%22101.4%22%20default-y%3D%22-45%22%3E%0A%20%20%20%20%20%20%20%20%3Crest%2F%3E%0A%20%20%20%20%20%20%20%20%3Cduration%3E16%3C%2Fduration%3E%0A%20%20%20%20%20%20%20%20%3Cvoice%3E1%3C%2Fvoice%3E%0A%20%20%20%20%20%20%20%20%3Ctype%3Ehalf%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%3C%2Fnote%3E%0A%20%20%20%20%20%20%3C%2Fmeasure%3E%0A%20%20%20%20%3C%2Fpart%3E%0A%20%20%3C%2Fscore-partwise%3E%0A"></div><h2>Paroles:</h2>
+<h3>Couplet 1</h3>
+<p>Ain't no sunshine when she's <span class="chord" data-chord="Am">Am</span>gone <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+It's not warm when she's <span class="chord" data-chord="Am">Am</span>away <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+Ain't no sunshine when she's <span class="chord" data-chord="Em Em">Em Em</span>gone<br>
+And she's always gone too <span class="chord" data-chord="Dm Dm">Dm Dm</span>long<br>
+Anytime she's goes <span class="chord" data-chord="Am">Am</span>away <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span></p>
+<h3>Couplet 2</h3>
+<p>Wonder this time where she's <span class="chord" data-chord="Am">Am</span>gone <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+Wonder if she's gone to <span class="chord" data-chord="Am">Am</span>stay <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+Ain't no sunshine when she's <span class="chord" data-chord="Em Em">Em Em</span>gone<br>
+And this house just ain't no <span class="chord" data-chord="Dm Dm">Dm Dm</span>home<br>
+Anytime she's goes <span class="chord" data-chord="Am">Am</span>away <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span></p>
+<div class="highlight">
+<h3>Pont</h3>
+<p>And I know, I know, I know, I know<br>
+(I know, I know, I know, I know, I know) x4<br>
+I know, I know<br>
+Hey, I ought to leave young thing alone</p>
+</div>
+<h3>Couplet 3</h3>
+<p>But ain't no sunshine when she's <span class="chord" data-chord="Am">Am</span>gone <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span>whoa-whoa<br>
+Ain't no sunshine when she's <span class="chord" data-chord="Am">Am</span>gone <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+Only darkness every <span class="chord" data-chord="Am">Am</span>day <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span><br>
+Ain't no sunshine when she's <span class="chord" data-chord="Em Em">Em Em</span>gone<br>
+And this house just ain't no <span class="chord" data-chord="Dm Dm">Dm Dm</span>home<br>
+Anytime she's goes <span class="chord" data-chord="Am">Am</span>away <span class="chord" data-chord="Em/ G/ Am Am">Em/ G/ Am Am</span></p>
+
+</div>
+
+  <script>
+  // ---------- Column toggle ----------
+  const btn = document.getElementById('toggle-columns');
+  const content = document.getElementById('content');
+  const columnClasses = ['one-column', 'two-column', 'three-column'];
+  let current = 1;
+
+  btn.addEventListener("click", () => {
+    content.classList.remove(columnClasses[current]);
+    current = (current + 1) % columnClasses.length;
+    content.classList.add(columnClasses[current]);
+    setTimeout(() => {
+      document.dispatchEvent(new Event("verovio:rerender"));
+    }, 0);
+  });
+
+  const fontSlider = document.getElementById("font-size");
+  fontSlider.addEventListener("input", () => {
+    document.documentElement.style.setProperty(
+        "--font-scale",
+        fontSlider.value
+    );
+  });
+
+  // ---------- Chord diagrams: show/hide + size slider ----------
+  const chordToggle = document.getElementById('chord-toggle');
+  const chordSizeSlider = document.getElementById('chord-size');
+
+  function applyChordVisibility(){
+    const visible = chordToggle.checked;
+    document.querySelectorAll('.chord-diagram').forEach(el => {
+      el.style.display = visible ? 'inline-block' : 'none';
+    });
+    document.querySelectorAll('h2').forEach(h2 => {
+      if (h2.textContent.includes('Accords')) h2.style.display = visible ? 'block' : 'none';
+    });
+  }
+  function applyChordSize() {
+      const scale = parseFloat(chordSizeSlider.value);
+      document.querySelectorAll('.chord-diagram').forEach(el => {
+          el.style.zoom = scale;
+      });
+  }
+  chordToggle.addEventListener('change', applyChordVisibility);
+  chordSizeSlider.addEventListener('input', applyChordSize);
+  applyChordVisibility();
+  applyChordSize();
+
+  // ---------- Verovio score ----------
+  let scoreScaleFactor = 1;
+
+  const scoreToggle = document.getElementById('score-toggle');
+  const scoreSizeSlider = document.getElementById('score-size');
+
+  scoreToggle.addEventListener('change', () => {
+    document.querySelectorAll('.verovio-block').forEach(el => {
+      el.style.display = scoreToggle.checked ? '' : 'none';
+    });
+  });
+  scoreSizeSlider.addEventListener('input', () => {
+    scoreScaleFactor = parseFloat(scoreSizeSlider.value);
+    renderAllVerovio();
+  });
+
+  (() => {
+    const toolkit = new verovio.toolkit();
+
+    function renderAllVerovio() {
+      const blocks = document.querySelectorAll(".verovio-block");
+      blocks.forEach(block => {
+        try {
+          const xml = decodeURIComponent(block.dataset.musicxml);
+          const containerWidth = block.clientWidth || 800;
+          const options = {
+            scale: 105 * scoreScaleFactor,
+            pageWidth: containerWidth * 2 / scoreScaleFactor,
+            pageHeight: 2000,
+            spacingStaff: 0,
+            spacingSystem: 0,
+            adjustPageHeight: true,
+            breaks: "auto",
+            header: "none",
+            footer: "none",
+            pageMarginLeft: 10,
+            pageMarginRight: 10,
+            pageMarginTop: 10,
+            pageMarginBottom: 10,
+            mnumInterval: 4,
+          };
+          const svg = toolkit.renderData(xml, options);
+          block.innerHTML = svg;
+        } catch (e) {
+          console.error("Verovio error:", e);
+          block.innerHTML = "<pre style='color:red'>MusicXML failed to render</pre>";
+        }
+      });
+    }
+
+    function renderAllVerovioprint() {
+      const blocks = document.querySelectorAll(".verovio-block");
+      blocks.forEach(block => {
+        try {
+          const xml = decodeURIComponent(block.dataset.musicxml);
+          const containerWidth = 1200;
+          const options = {
+            scale: 80 * scoreScaleFactor,
+            pageWidth: containerWidth * 1 / scoreScaleFactor,
+            pageHeight: 2000,
+            spacingStaff: 0,
+            spacingSystem: 0,
+            adjustPageHeight: true,
+            breaks: "auto",
+            header: "none",
+            footer: "none",
+            pageMarginLeft: 10,
+            pageMarginRight: 10,
+            pageMarginTop: 10,
+            pageMarginBottom: 10,
+            mnumInterval: 4,
+          };
+          const svg = toolkit.renderData(xml, options);
+          block.innerHTML = svg;
+        } catch (e) {
+          console.error("Verovio error:", e);
+          block.innerHTML = "<pre style='color:red'>MusicXML failed to render</pre>";
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAllVerovio);
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderAllVerovio, 150);
+    });
+
+    window.addEventListener("beforeprint", renderAllVerovioprint);
+    window.addEventListener("afterprint", renderAllVerovio);
+
+    document.addEventListener("verovio:rerender", renderAllVerovio);
+
+    // expose for the slider handler above
+    window.renderAllVerovio = renderAllVerovio;
+  })();
+
+  // ---------- Controls panel collapse ----------
+  const handle = document.getElementById('controls-handle');
+  const controlsPanel = document.getElementById('controls-container');
+
+  function setCollapsed(state){
+    controlsPanel.classList.toggle('collapsed', state);
+    localStorage.setItem('controlsCollapsed', state ? '1' : '0');
+  }
+  handle.addEventListener('click', () => {
+    setCollapsed(!controlsPanel.classList.contains('collapsed'));
+  });
+
+  const savedCollapsed = localStorage.getItem('controlsCollapsed');
+  setCollapsed(savedCollapsed !== null ? savedCollapsed === '1' : window.innerWidth < 700);
+
+  // ---------- Transpose ----------
+  const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const FLAT_TO_SHARP = { Db:"C#", Eb:"D#", Gb:"F#", Ab:"G#", Bb:"A#" };
+
+  let transpose = 0;
+
+  function normalize(note){
+    return FLAT_TO_SHARP[note] || note;
+  }
+
+  function transposeNote(note, steps) {
+    note = normalize(note);
+    let idx = NOTES.indexOf(note);
+    if (idx === -1) return note;
+    idx = (idx + steps + 12) % 12;
+    return NOTES[idx];
+  }
+
+  function transposeChord(chord, steps) {
+    const original = chord.trim();
+    let hasParen = false;
+    if (original.startsWith("(") && original.endsWith(")")) {
+      hasParen = true;
+      chord = original.slice(1, -1).trim();
+    } else {
+      chord = original;
+    }
+
+    const parts = chord.split(new RegExp("\s+")).filter(Boolean);
+    if (parts.length === 0) return original;
+
+    const transposedParts = parts.map(part => {
+      const slashMatch = part.match(new RegExp("(\/+)$"));
+      const slashes = slashMatch ? slashMatch[1] : "";
+      const base = part.replace(new RegExp("\/+$"), '');
+      const match = base.match(/^([A-G][b#]?)(.*)$/);
+      if (!match) return part;
+      const root = match[1];
+      const suffix = match[2];
+      const newRoot = transposeNote(root, steps);
+      if (!newRoot) return part;
+      return newRoot + suffix + slashes;
+    });
+    let result = transposedParts.join(" ");
+    if (hasParen) {
+      result = "(" + result + ")";
+    }
+    return result;
+  }
+
+  /* -------------------------------------------------
+     CHORD FINGERING DATABASE / FINDER
+     Instead of a hand-written list, fingerings are
+     computed from music theory for standard GCEA
+     tuning, so every root x common quality is covered.
+     ------------------------------------------------- */
+
+  // MIDI notes of the open strings: G4 C4 E4 A4
+  const STRING_NOTES = [67, 60, 64, 69];
+
+  // Chord suffix -> intervals (semitones from the root)
+  const QUALITIES = {
+    "":      [0, 4, 7],
+    "m":     [0, 3, 7],
+    "7":     [0, 4, 7, 10],
+    "maj7":  [0, 4, 7, 11],
+    "m7":    [0, 3, 7, 10],
+    "6":     [0, 4, 7, 9],
+    "m6":    [0, 3, 7, 9],
+    "sus2":  [0, 2, 7],
+    "sus4":  [0, 5, 7],
+    "7sus4": [0, 5, 7, 10],
+    "dim":   [0, 3, 6],
+    "dim7":  [0, 3, 6, 9],
+    "aug":   [0, 4, 8],
+    "m7b5":  [0, 3, 6, 10],
+    "5":     [0, 7],
+    "add9":  [0, 2, 4, 7],
+    "madd9": [0, 2, 3, 7],
+    "9":     [0, 2, 4, 7, 10],
+    "m9":    [0, 2, 3, 7, 10],
+    "maj9":  [0, 2, 4, 7, 11],
+    "11":    [0, 2, 5, 7, 10]
+  };
+
+  function parseChordName(name) {
+    const m = String(name).trim().match(/^([A-G][b#]?)(.*)$/);
+    if (!m) return null;
+    const root = NOTES.indexOf(normalize(m[1]));
+    if (root === -1) return null;
+    const intervals = QUALITIES[m[2]] || null;
+    return { root, intervals };
+  }
+
+  // Search a compact, playable shape containing every chord tone,
+  // with the root present (ideally as the lowest note).
+  // Returns ALL playable shapes for a chord, ranked best-first.
+  // The first one is the "usual" fingering used on load / transpose.
+  function findFingering(root, intervals) {
+    const pcs = new Set(intervals.map(i => (root + i) % 12));
+    const rootPc = root % 12;
+
+    const cands = STRING_NOTES.map(midi => {
+      const list = [];
+      for (let f = 0; f <= 12; f++) {
+        if (pcs.has((midi + f) % 12)) list.push(f);
+      }
+      return list;
+    });
+    if (cands.some(l => l.length === 0)) return [];
+
+    const all = [];
+    const frets = [];
+
+    function rec(si) {
+      if (si === 4) {
+        const pcsPresent = new Set();
+        let lowest = Infinity;
+        for (let i = 0; i < 4; i++) {
+          const n = STRING_NOTES[i] + frets[i];
+          pcsPresent.add(n % 12);
+          if (n < lowest) lowest = n;
+        }
+        for (const p of pcs) if (!pcsPresent.has(p)) return;
+        if (lowest % 12 !== rootPc && !frets.some((f, i) => (STRING_NOTES[i] + f) % 12 === rootPc)) return;
+
+        const rootLowest = lowest % 12 === rootPc;
+        const max = Math.max(...frets);
+        const min = Math.min(...frets);
+        if (max - min > 5) return;
+        // Prefer low frets and open strings (the "usual" shapes),
+        // with a small bonus when the root is the lowest note.
+        const opens = frets.filter(f => f === 0).length;
+        const score = max * 2 + frets.reduce((a, b) => a + b, 0) - opens * 3 + (rootLowest ? 0 : 4);
+        all.push({ score, frets: frets.slice() });
+        return;
+      }
+      for (const f of cands[si]) {
+        frets.push(f);
+        rec(si + 1);
+        frets.pop();
+      }
+    }
+    rec(0);
+    all.sort((a, b) => a.score - b.score);
+    return all.slice(0, 6).map(c => c.frets);
+  }
+
+  // Hover label: shows "current/total" under the diagram, only while the
+  // mouse is over it (see the injected CSS rule using attr(data-label)).
+  function applyCycleLabel(el, name, index) {
+    const shapes = fingeringsFor(name);
+    if (shapes.length < 2) {
+      el.removeAttribute('data-label');
+      return;
+    }
+    el.dataset.label = (index + 1) + "/" + shapes.length;
+  }
+
+  // The uke-chord web component renders itself once, when it is inserted
+  // in the DOM, and does NOT react to later attribute changes. So instead
+  // of mutating name/frets/position in place, we rebuild the element:
+  // clone it, set the new attributes, and swap it in. A freshly inserted
+  // <uke-chord> always renders its current attributes.
+  function rebuildDiagram(el, name, frets, position) {
+    const fresh = el.cloneNode(false);
+    fresh.setAttribute('name', name);
+    if (frets) {
+      fresh.setAttribute('frets', frets);
+      if (position) {
+        fresh.setAttribute('position', position);
+      } else {
+        fresh.removeAttribute('position');
+      }
+    }
+    // preserve the interactive size / visibility applied by the sliders
+    fresh.style.zoom = el.style.zoom;
+    fresh.style.display = el.style.display;
+    fresh.style.cursor = "pointer"; // hint: click to cycle fingerings
+    // reset the click-cycling position; the caller can set a new one
+    fresh.removeAttribute('data-fing-index');
+    fresh.removeAttribute('data-label');
+    el.parentNode.replaceChild(fresh, el);
+    return fresh;
+  }
+
+  // Compute frets/position for a fingering array, using position notation
+  // whenever the shape has no open strings.
+  function toFretsPosition(frets) {
+    const min = Math.min(...frets);
+    if (min === 0) return { frets: frets.join(''), position: null };
+    return { frets: frets.map(f => f - min + 1).join(''), position: String(min) };
+  }
+
+  // Compute the usual fingering for a chord name.
+  function usualFingering(name) {
+    const parsed = parseChordName(name);
+    if (!parsed || !parsed.intervals) return null;
+    const list = findFingering(parsed.root, parsed.intervals);
+    return list.length ? list[0] : null;
+  }
+
+  // All ranked fingerings for a chord name (for click cycling).
+  function fingeringsFor(name) {
+    const parsed = parseChordName(name);
+    if (!parsed || !parsed.intervals) return [];
+    return findFingering(parsed.root, parsed.intervals);
+  }
+
+  // Initial pass: fill in usual fingerings for name-only diagrams
+  // (no frets given by the author). Also rebuild diagrams written with
+  // frets="0003"-style open shapes so everything goes through the same path.
+  document.querySelectorAll('uke-chord').forEach(el => {
+    if (el.dataset.custom) return;
+    const name = el.getAttribute('name') || el.dataset.originalName || '';
+    const usual = usualFingering(name);
+    if (usual) {
+      const fp = toFretsPosition(usual);
+      const fresh = rebuildDiagram(el, name, fp.frets, fp.position);
+      applyCycleLabel(fresh, name, 0);
+    }
+  });
+
+  function updateChords(){
+    document.querySelectorAll(".chord").forEach(el => {
+      const original = el.dataset.chord;
+      const newChord = transposeChord(original, transpose);
+      el.textContent = newChord;
+    });
+
+    // ---------- Chord diagrams ----------
+    document.querySelectorAll("uke-chord").forEach(el => {
+      const originalName = el.dataset.originalName || el.getAttribute("name") || "";
+      const newName = transposeChord(originalName, transpose);
+
+      // Back to the original key: restore exactly what the author wrote.
+      if (transpose === 0) {
+        if (el.dataset.custom) {
+          const fresh0 = rebuildDiagram(
+            el,
+            originalName,
+            el.dataset.originalFrets,
+            el.dataset.originalPosition || null
+          );
+          // custom shape: label it "n/max" only if it matches a ranked
+          // shape, otherwise leave unlabelled (no cycle from here anyway)
+          applyCycleLabel(fresh0, originalName, 0);
+        } else {
+          const usual = usualFingering(originalName);
+          if (usual) {
+            const fp = toFretsPosition(usual);
+            const fresh0 = rebuildDiagram(el, originalName, fp.frets, fp.position);
+            applyCycleLabel(fresh0, originalName, 0);
+          } else {
+            rebuildDiagram(el, originalName, null, null);
+          }
+        }
+        return;
+      }
+
+      // Author specified a custom fingering: try to keep it by shifting
+      // the whole shape, which only works if it has no open strings.
+      if (el.dataset.custom) {
+        const hasPos = !!el.dataset.originalPosition;
+        const pos = parseInt(el.dataset.originalPosition || '1', 10);
+        const rel = el.dataset.originalFrets.split('').map(Number);
+        const actual = rel.map(f => (hasPos ? pos - 1 + f : f));
+        if (actual.every(f => f > 0)) {
+          const shifted = actual.map(f => f + transpose);
+          if (Math.min(...shifted) > 0 && Math.max(...shifted) <= 15) {
+            const fp = toFretsPosition(shifted);
+            const freshS = rebuildDiagram(el, newName, fp.frets, fp.position);
+            applyCycleLabel(freshS, newName, 0);
+            return;
+          }
+        }
+        // Open-string custom shape (or shifted too high): fall back to
+        // the usual fingering for the transposed chord.
+      }
+
+      const usual = usualFingering(newName);
+      if (usual) {
+        const fp = toFretsPosition(usual);
+        const freshU = rebuildDiagram(el, newName, fp.frets, fp.position);
+        applyCycleLabel(freshU, newName, 0);
+      } else {
+        rebuildDiagram(el, newName, null, null);
+      }
+    });
+
+    document.getElementById("transpose-level").textContent =
+      (transpose >= 0 ? "+" : "") + transpose;
+  }
+
+  document.getElementById("transpose-up").addEventListener("click", () => {
+    transpose = (transpose + 1) % 12;
+    updateChords();
+  });
+
+  document.getElementById("transpose-down").addEventListener("click", () => {
+    transpose = (transpose - 1 + 12) % 12;
+    updateChords();
+  });
+
+  // ---------- Click a diagram to cycle its fingerings ----------
+  // Event delegation on the whole document: the diagrams are rebuilt
+  // (cloned + swapped) on every transpose / cycle, so per-element
+  // listeners would be lost. A delegated listener survives that.
+  document.addEventListener("click", (ev) => {
+    const el = ev.target && ev.target.closest ? ev.target.closest("uke-chord") : null;
+    if (!el) return;
+    const name = el.getAttribute("name");
+    if (!name) return;
+
+    const shapes = fingeringsFor(name);
+    if (shapes.length < 2) return; // nothing else to try for this chord
+
+    const current = parseInt(el.dataset.fingIndex || "0", 10);
+    const next = (current + 1) % shapes.length;
+    const fp = toFretsPosition(shapes[next]);
+    const fresh = rebuildDiagram(el, name, fp.frets, fp.position);
+    fresh.dataset.fingIndex = String(next);
+    applyCycleLabel(fresh, name, next);
+  });
+
+  </script>
+
+</body>
+</html>
