@@ -51,21 +51,32 @@ function runCommand(command) {
 
 async function main() {
   try {
-    // Convert all .md files to HTML
-    for (const file of mdFiles_ukulele) {
-      const mdPath = path.join(mdDir_ukulele, file);
-      const outFile = path.basename(file, ".md") + ".html";
-      const outPath = path.join(songsDir_ukulele, outFile);
-      console.log(`Converting ${file} to HTML...`);
+    // Convert all .md files to HTML, with a single-line progress bar
+    const allMd = [
+      ...mdFiles_ukulele.map(file => ({ dir: mdDir_ukulele, out: songsDir_ukulele, file })),
+      ...mdFiles_guitar.map(file => ({ dir: mdDir_guitar, out: songsDir_guitar, file })),
+    ];
+    const total = allMd.length;
+    let done = 0;
+    let lastLen = 0;
+    const progress = (label) => {
+      const width = 30;
+      const filled = Math.round((done / total) * width);
+      const bar = "█".repeat(filled) + "░".repeat(width - filled);
+      const line = `[${bar}] ${done}/${total}  ${label}`;
+      // pad with spaces so a shorter line fully erases the previous one
+      process.stdout.write("\r" + line + " ".repeat(Math.max(0, lastLen - line.length)));
+      lastLen = line.length;
+    };
+    for (const item of allMd) {
+      progress(item.file);
+      const mdPath = path.join(item.dir, item.file);
+      const outPath = path.join(item.out, path.basename(item.file, ".md") + ".html");
       await runCommand(`node md_to_html.js "${mdPath}" "${outPath}"`);
+      done++;
     }
-    for (const file of mdFiles_guitar) {
-      const mdPath = path.join(mdDir_guitar, file);
-      const outFile = path.basename(file, ".md") + ".html";
-      const outPath = path.join(songsDir_guitar, outFile);
-      console.log(`Converting ${file} to HTML...`);
-      await runCommand(`node md_to_html.js "${mdPath}" "${outPath}"`);
-    }
+    progress("done");
+    process.stdout.write("\n");
 
     // Run indexing.js (keeps index.html in rootDir)
     console.log('Running indexing.js...');

@@ -459,3 +459,24 @@ pre.tableau {
     margin: 0 auto;
     min-height: 200px;
   }
+/* -------------------------------------------------
+   PDF export mode (?pdf=1, used offline by make_pdfs.js):
+   single A4 page, two columns, scaled to fit.
+   Normal screen view and normal printing are unchanged.
+   ------------------------------------------------- */
+@page pdf-a4 {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  body.pdf-mode {
+    padding: 0;
+  }
+
+  body.pdf-mode #content {
+    page: pdf-a4;
+    column-count: 2 !important;
+    column-gap: 8mm;
+  }
+}

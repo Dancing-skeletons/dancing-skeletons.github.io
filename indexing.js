@@ -49,10 +49,29 @@ function listHtml(folder, urlPrefix) {
     a.title.localeCompare(b.title)
   );
 
-  // Generate markdown links
-  return songs.map(song =>
-    `- [${song.title}](${urlPrefix}/${song.file})`
-  );
+  // Generate a minimalist 3-column table: name (linked), source, composer
+  const rows = songs.map(song => {
+    const t = parseTitle(song.title);
+    return `| [${esc(t.name)}](${urlPrefix}/${song.file}) | ${esc(t.source)} | ${esc(t.composer)} |`;
+  });
+  return [
+    "| Nom | Source | Compositeur |",
+    "| --- | --- | --- |",
+    ...rows
+  ];
+}
+
+// "Aline (Uku heaven) - Christophe" -> { name, source, composer }
+function parseTitle(title) {
+  const m = title.match(/^(.*?)\s*(?:\(([^)]*)\))?\s*-\s*(.+)$/);
+  if (m) {
+    return { name: m[1].trim(), source: (m[2] || "").trim(), composer: m[3].trim() };
+  }
+  return { name: title, source: "", composer: "" };
+}
+
+function esc(text) {
+  return text.replace(/\|/g, "\\|");
 }
 
 function listPdf(folder, urlPrefix) {
@@ -62,11 +81,18 @@ function listPdf(folder, urlPrefix) {
     .filter(f => f.endsWith(".pdf"))
     .sort();
 
-  return files.map(pdf => {
+  // Same minimalist 3-column table as songs, parsed from the PDF file name
+  const rows = files.map(pdf => {
     const title = path.basename(pdf, ".pdf").replace(/_/g, " ");
+    const t = parseTitle(title);
     const url = encodeURI(`${urlPrefix}/${pdf}`);
-    return `- [${title}](${url})`;
+    return `| [${esc(t.name)}](${url}) | ${esc(t.source)} | ${esc(t.composer)} |`;
   });
+  return [
+    "| Nom | Source | Compositeur |",
+    "| --- | --- | --- |",
+    ...rows
+  ];
 }
 
 function listTools(folder, urlPrefix) {
@@ -130,6 +156,9 @@ function buildIndex() {
     h2 { margin-top: 2rem; color: #333; }
     a { color: darkblue; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    table { border-collapse: collapse; margin-bottom: 1rem; }
+    th { text-align: left; font-weight: 600; padding: 0.15rem 1.5rem 0.15rem 0; border-bottom: 1px solid #ccc; }
+    td { padding: 0.15rem 1.5rem 0.15rem 0; vertical-align: top; }
   </style>
 </head>
 <body>
