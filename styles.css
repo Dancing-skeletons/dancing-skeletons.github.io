@@ -341,7 +341,8 @@ pre.tableau {
   }
 
   #controls-handle,
-  #controls-container {
+  #controls-container,
+  #sw-update-btn {
     display: none;
   }
 
