@@ -354,12 +354,12 @@ stand by <span class="chord" data-chord="G">G</span> me</p>
   /* -------------------------------------------------
      CHORD FINGERING DATABASE / FINDER
      Instead of a hand-written list, fingerings are
-     computed from music theory for standard GCEA
+     computed from music theory for standard EADGBE
      tuning, so every root x common quality is covered.
      ------------------------------------------------- */
 
-  // MIDI notes of the open strings: G4 C4 E4 A4
-  const STRING_NOTES = [67, 60, 64, 69];
+  // MIDI notes of the open strings: E2 A2 D3 G3 B3 E4
+  const STRING_NOTES = [40, 45, 50, 55, 59, 64];
 
   // Chord suffix -> intervals (semitones from the root)
   const QUALITIES = {
@@ -416,10 +416,10 @@ stand by <span class="chord" data-chord="G">G</span> me</p>
     const frets = [];
 
     function rec(si) {
-      if (si === 4) {
+      if (si === 6) {
         const pcsPresent = new Set();
         let lowest = Infinity;
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 6; i++) {
           const n = STRING_NOTES[i] + frets[i];
           pcsPresent.add(n % 12);
           if (n < lowest) lowest = n;

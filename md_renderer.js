@@ -144,6 +144,19 @@ function renderSong(src, title = "Song") {
   }
   let pageTitle = title;
 
+  // Instrument: guitar songs live under guitar/, everything else is
+  // ukulele. Drives the string tuning used by the fingering finder below.
+  const instrument = /guitar/i.test(String(title)) ? "guitar" : "ukulele";
+  const stringNotes =
+    instrument === "guitar"
+      ? [40, 45, 50, 55, 59, 64] // standard tuning E2 A2 D3 G3 B3 E4
+      : [67, 60, 64, 69]; // standard GCEA: G4 C4 E4 A4
+  const numStrings = stringNotes.length;
+  const tuningLabel =
+    instrument === "guitar" ? "E2 A2 D3 G3 B3 E4" : "G4 C4 E4 A4";
+  const tuningWord = instrument === "guitar" ? "EADGBE" : "GCEA";
+  const stringNotesJs = JSON.stringify(stringNotes).replace(/,/g, ", ");
+
   const h1Match = src.match(/^#\s+(.+)$/m);
   if (h1Match) {
     pageTitle = h1Match[1].trim();
@@ -477,12 +490,12 @@ ${body}
   /* -------------------------------------------------
      CHORD FINGERING DATABASE / FINDER
      Instead of a hand-written list, fingerings are
-     computed from music theory for standard GCEA
+     computed from music theory for standard ${tuningWord}
      tuning, so every root x common quality is covered.
      ------------------------------------------------- */
 
-  // MIDI notes of the open strings: G4 C4 E4 A4
-  const STRING_NOTES = [67, 60, 64, 69];
+  // MIDI notes of the open strings: ${tuningLabel}
+  const STRING_NOTES = ${stringNotesJs};
 
   // Chord suffix -> intervals (semitones from the root)
   const QUALITIES = {
@@ -539,10 +552,10 @@ ${body}
     const frets = [];
 
     function rec(si) {
-      if (si === 4) {
+      if (si === ${numStrings}) {
         const pcsPresent = new Set();
         let lowest = Infinity;
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < ${numStrings}; i++) {
           const n = STRING_NOTES[i] + frets[i];
           pcsPresent.add(n % 12);
           if (n < lowest) lowest = n;
